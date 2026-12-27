@@ -1,0 +1,103 @@
+@font-face { font-family: Fraunces; src: url(fraunces.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Manrope; src: url(manrope.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+
+:root {
+  --night: #03110f; --text: #f4f1e8; --soft: #d8d2c4; --gold: #e8c47f; --gold-light: #f6dfae;
+  --edge: clamp(20px, 5vw, 72px);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--night); -webkit-text-size-adjust: 100%; }
+body { font: 400 18px/1.6 Manrope, system-ui, sans-serif; color: var(--text); overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { color: var(--gold-light); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; border-radius: 6px; }
+h1, h2, .statement, .brand { font-family: Fraunces, Georgia, serif; text-wrap: balance; }
+h1 { font-size: clamp(42px, 5.4vw, 76px); line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; }
+h2 { font-size: clamp(33px, 4.2vw, 56px); line-height: 1.12; font-weight: 600; letter-spacing: -0.015em; }
+
+header {
+  position: absolute; inset: 0 0 auto; z-index: 2; max-width: 1240px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center; padding: 20px var(--edge);
+}
+.brand { font-size: 27px; font-weight: 650; color: var(--gold-light); text-decoration: none; }
+nav { display: flex; align-items: center; gap: 22px; font-size: 16px; font-weight: 600; }
+nav a { color: var(--text); text-decoration: none; padding: 8px 0; }
+nav a:hover { text-decoration: underline; }
+nav .get { background: var(--gold-light); color: var(--night); padding: 8px 20px; border-radius: 99px; }
+nav .get:hover { background: #fff; text-decoration: none; }
+
+/* Each section is one of the app's paintings, from sunrise to night. */
+.scene { position: relative; isolation: isolate; }
+.scene::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, #03110fd9, #03110f80 45%, #03110f00 75%), var(--art) var(--at, 50% 50%) / cover;
+  -webkit-mask-image: linear-gradient(#0000, #000 16%, #000 84%, #0000); mask-image: linear-gradient(#0000, #000 16%, #000 84%, #0000);
+}
+.flip::before { background: linear-gradient(270deg, #03110fd9, #03110f80 45%, #03110f00 75%), var(--art) var(--at, 50% 50%) / cover; }
+.hero::before {
+  background: linear-gradient(90deg, #02302bd9, #02302b99 35%, #02302b00 65%), var(--art) 50% 62% / cover;
+  -webkit-mask-image: linear-gradient(#000 78%, #0000); mask-image: linear-gradient(#000 78%, #0000);
+}
+.hero { --art: url(sunrise.webp); }
+.courtyard { --art: url(courtyard.webp); --at: 50% 30%; }
+.minarets { --art: url(minarets.webp); --at: 50% 78%; }
+.desert { --art: url(desert.webp); --at: 50% 8%; }
+.window { --art: url(window.webp); --at: 50% 22%; }
+
+.wrap {
+  max-width: 1240px; min-height: min(900px, 100vh); margin: 0 auto; padding: 130px var(--edge);
+  display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 56px;
+}
+.flip .wrap { grid-template-columns: 1fr 1.15fr; }
+.flip .text { order: 2; }
+.text p { max-width: 31em; margin-top: 20px; color: var(--text); font-size: clamp(18px, 1.5vw, 21px); }
+.phone {
+  width: min(310px, 76vw); height: auto; justify-self: center;
+  border-radius: 38px; border: 7px solid #050a09; outline: 1px solid #e8c47f73; box-shadow: 0 30px 80px #000a;
+}
+.widget { width: min(540px, 100%); height: auto; border-radius: 34px; box-shadow: 0 24px 70px #000a; }
+
+.stores { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 32px; }
+.stores img { height: 50px; width: auto; }
+.also { display: none; font-size: 16px; }
+.ios .play, .android .apple { display: none; }
+.ios .also-play, .android .also-apple { display: inline-block; padding: 8px 4px; }
+.qr { display: flex; align-items: center; gap: 18px; margin-top: 28px; }
+.qr img { border-radius: 12px; }
+.qr p, .text .qr p { margin: 0; max-width: 13em; font-size: 16px; line-height: 1.45; }
+.ios .qr, .android .qr { display: none; }
+
+.statement {
+  max-width: 1000px; margin: 0 auto; padding: 90px var(--edge) 110px; text-align: center;
+  font-size: clamp(25px, 3vw, 40px); line-height: 1.35; font-weight: 450; color: var(--gold-light);
+}
+.end {
+  padding: 120px var(--edge) 100px; display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.end .stores { justify-content: center; }
+.end .qr { flex-direction: column; margin-top: 40px; }
+.end .qr img { width: 190px; height: 190px; }
+.price { max-width: 38em; margin-top: 44px; font-size: 16px; color: var(--soft); }
+
+footer {
+  max-width: 1240px; margin: 0 auto; padding: 32px var(--edge) 48px; border-top: 1px solid #1d2e2a;
+  display: flex; flex-wrap: wrap; gap: 6px 40px; font-size: 15px; color: var(--soft);
+}
+footer a { display: inline-block; padding: 4px; }
+.marks { flex-basis: 100%; margin-top: 12px; font-size: 13px; }
+
+@media (max-width: 800px) {
+  .wrap, .flip .wrap { grid-template-columns: 1fr; gap: 44px; min-height: 0; padding-block: 90px; }
+  .hero .wrap { padding-top: 124px; }
+  .flip .text { order: 0; }
+  .qr { display: none; }
+  .scene::before, .flip::before { background: linear-gradient(#03110fc7, #03110f40 60%), var(--art) var(--at, 50% 50%) / cover; }
+  .hero::before { background: linear-gradient(#02302b99, #02302b00 60%), var(--art) 50% 50% / cover; }
+  .statement { padding-block: 50px 60px; }
+  .end { padding-block: 80px 70px; }
+}
+/* The moon sits behind the text side here, so the shade is lighter than elsewhere. */
+@media (min-width: 801px) {
+  .desert::before { background: linear-gradient(270deg, #03110f99, #03110f4d 45%, #03110f00 75%), var(--art) var(--at) / cover; }
+}

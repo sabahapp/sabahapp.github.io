@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabah'ı indir</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Sabah: Namaz Vakti ve Kıble">
+<meta property="og:description" content="iPhone ve Android için ücretsiz indir.">
+<meta property="og:image" content="https://sabahapp.github.io/assets/share-tr.jpg">
+<script src="../assets/device.js"></script>
+<script>
+  // The one link to share: iPhone -> App Store, Android -> Google Play, anything else -> the site.
+  var c = document.documentElement.classList;
+  location.replace(
+    c.contains("android") ? "https://play.google.com/store/apps/details?id=com.metin.sabah"
+    : c.contains("ios") ? "https://apps.apple.com/app/id6842668127"
+    : (/^tr/i.test(navigator.language) ? "../#indir" : "../en/#indir"));
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<section class="end">
+  <h2>Sabah'ı indir</h2>
+  <div class="stores">
+    <a href="https://apps.apple.com/app/id6842668127"><img src="../assets/apple-tr.svg" alt="App Store'dan indirin" height="48"></a>
+    <a href="https://play.google.com/store/apps/details?id=com.metin.sabah"><img src="../assets/play-tr.png" alt="Google Play'den indirin" height="48"></a>
+  </div>
+</section>
+</body>
+</html>
