@@ -97,15 +97,13 @@
 .app .act.line { background: none; color: #bdb6a6; border: 1px solid #ffffff2b; }
 
 .app .sub { margin-top: 8px; font-size: 14px; color: #bdb6a6; font-weight: 500; }
-.kaaba { margin: 16px 0 8px; text-align: center; font-size: 34px; line-height: 1.2; transition: transform .3s; }
+.kaaba { margin: 16px 0 8px; text-align: center; font-size: 34px; line-height: 1.2; }
 .kaaba i { display: block; width: 14px; height: 9px; margin: 3px auto 0; background: #bdb6a6; clip-path: polygon(0 0, 100% 0, 50% 100%); }
-.dial { width: 264px; height: 264px; margin: 0 auto; border-radius: 50%; cursor: grab; touch-action: none; }
-.dial:active { cursor: grabbing; }
+.app .dial { display: block; width: 264px; height: 264px; margin: 0 auto; border-radius: 50%; }
 .dial svg { stroke: none; } .face { fill: #03110fc7; stroke: #ffffff1c; } .dial text { fill: #bdb6a6; font: 800 13px Manrope, sans-serif; }
-.ring, .needle { transform-origin: 140px 140px; transition: transform .12s linear; } .needle { filter: drop-shadow(0 0 6px #e8c47f73); }
+.needle { filter: drop-shadow(0 0 6px #e8c47f73); }
 .app .deg { margin-top: 14px; text-align: center; font-size: 17px; font-weight: 700; } .app .km { margin-top: 3px; text-align: center; font-size: 13px; color: #bdb6a6; }
-.aligned .face { stroke: #e8c47f; stroke-width: 2; } .aligned .kaaba { transform: scale(1.12); filter: drop-shadow(0 0 14px #e8c47f); } .aligned .kaaba i { background: #e8c47f; } .aligned .deg { color: #e8c47f; }
-.app .drag, .app .live { text-align: center; margin-top: 10px; }
+.app .inapp { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; margin-top: 14px; padding: 11px 16px; border-radius: 99px; background: #03110fe6; border: 1px solid #e8c47f; color: #f6dfae; font-size: 14px; font-weight: 700; }
 .app .cta { display: block; width: 100%; margin-top: 12px; padding: 12px 16px; border-radius: 99px; background: #f6dfae; color: #03110f; font-weight: 800; }
 
 .app[data-tab="ayah"] .screen { inset: 0; padding: 0; overflow: hidden; }
@@ -147,4 +145,4 @@
 .sheet .round { position: absolute; top: 12px; inset-inline-end: 12px; width: 36px; height: 36px; } .sheet h3 { font-size: 23px; padding: 0 34px; } .sheet p { margin-top: 8px; font-size: 14px; font-weight: 500; color: #d8d2c4; } .qrc { width: 130px; height: 130px; margin: 16px auto 0; border-radius: 12px; }
 .sheet .quote { margin-top: 12px; font-size: 15px; } .to { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
 .app .to > * { padding: 12px 8px; border-radius: 99px; background: #ffffff14; border: 1px solid #ffffff1f; color: #f4f1e8; font-weight: 700; font-size: 14.5px; text-decoration: none; }
-@media (prefers-reduced-motion: reduce) { .notif { transition: none; } .over, .sheet > div { animation: none; } .ring, .needle { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .notif { transition: none; } .over, .sheet > div { animation: none; } }

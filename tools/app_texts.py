@@ -22,7 +22,7 @@ android.calendar.legendToday android.calendar.tapDay android.calendar.verse andr
 android.calendar.todayHint android.calendar.dayOwed android.calendar.dayKept android.calendar.owedOne
 android.calendar.madeUp android.calendar.makeUp android.calendar.undo
 calendar.prev calendar.next calendar.open feed.collections feed.dua ayah.share ayah.save ayah.unsave ayah.keepReading ayah.swipe
-qibla.title qibla.subtitle qibla.degrees qibla.north qibla.aligned qibla.noCompass qibla.distance
+qibla.title qibla.subtitle qibla.degrees qibla.north qibla.distance
 widgets.title android.widget.kind.prayer android.widget.kind.verse android.widget.add
 widgetStyle.layoutTitle widgetStyle.layout.next widgetStyle.layout.day widgetStyle.layout.arc
 widgetStyle.themeTitle widgetStyle.theme.night widgetStyle.theme.emerald widgetStyle.theme.ivory""".split()

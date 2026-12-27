@@ -170,20 +170,15 @@ CITIES = dict(
 )
 # What only the page's phones say; everything else in them is the app's own text (tools/app_texts.py).
 WEB = dict(
-    tr=dict(mail="E-posta", copy="Kopyala", copied="Kopyalandı", note_h="Sabah'ı indir", note_p="Vakitler ve ayetler telefonunda olsun.", compass="Kendi kıblemi bul", drag="Kadranı çevir, altın ibreyi yukarı getir.", finding="Konumun ve pusula açılıyor…",
-            live="Telefonunun pusulası çalışıyor. Konumun bize gönderilmez.", nolocation="Kıbleni bulmak için konum izni gerekiyor.",
+    tr=dict(mail="E-posta", copy="Kopyala", copied="Kopyalandı", note_h="Sabah'ı indir", note_p="Vakitler ve ayetler telefonunda olsun.", compass="Kıble pusulası uygulamada çalışır",
             more_h="Devamı uygulamada", more_p="Sana göre seçilmiş ayetler için Sabah'ı indir.", sheet_h="Bu özellik uygulamada", sheet_p="Sabah'ı ücretsiz indir. Telefonunla okut:"),
-    en=dict(mail="Email", copy="Copy", copied="Copied", note_h="Download Sabah", note_p="Prayer times and verses on your phone.", compass="Find my Qibla", drag="Turn the dial until the gold needle points up.", finding="Opening your location and compass…",
-            live="Your phone's compass is on. Your location isn't sent to us.", nolocation="Your location is needed to find your Qibla.",
+    en=dict(mail="Email", copy="Copy", copied="Copied", note_h="Download Sabah", note_p="Prayer times and verses on your phone.", compass="The compass works in the app",
             more_h="More in the app", more_p="Download Sabah for verses chosen to suit you.", sheet_h="This one is in the app", sheet_p="Download Sabah for free. Scan with your phone:"),
-    ar=dict(mail="البريد", copy="نسخ", copied="تم النسخ", note_h="حمّل Sabah", note_p="مواقيت الصلاة والآيات على هاتفك.", compass="اعثر على قبلتي", drag="أدِر البوصلة حتى يشير السهم الذهبي إلى الأعلى.", finding="جارٍ تشغيل الموقع والبوصلة…",
-            live="بوصلة هاتفك تعمل. لا يُرسَل موقعك إلينا.", nolocation="نحتاج إلى إذن الموقع لتحديد قبلتك.",
+    ar=dict(mail="البريد", copy="نسخ", copied="تم النسخ", note_h="حمّل Sabah", note_p="مواقيت الصلاة والآيات على هاتفك.", compass="البوصلة تعمل في التطبيق",
             more_h="المزيد في التطبيق", more_p="حمّل Sabah لتصلك آيات مختارة تناسبك.", sheet_h="هذه الميزة في التطبيق", sheet_p="حمّل Sabah مجانًا. امسح الرمز بهاتفك:"),
-    bs=dict(mail="E-pošta", copy="Kopiraj", copied="Kopirano", note_h="Preuzmi Sabah", note_p="Vaktovi i ajeti na tvom telefonu.", compass="Pronađi moju kiblu", drag="Okreći kompas dok zlatna igla ne pokaže gore.", finding="Uključujem lokaciju i kompas…",
-            live="Kompas tvog telefona radi. Tvoja lokacija se ne šalje nama.", nolocation="Za tvoju kiblu potrebna je dozvola za lokaciju.",
+    bs=dict(mail="E-pošta", copy="Kopiraj", copied="Kopirano", note_h="Preuzmi Sabah", note_p="Vaktovi i ajeti na tvom telefonu.", compass="Kompas radi u aplikaciji",
             more_h="Više u aplikaciji", more_p="Preuzmi Sabah za ajete izabrane za tebe.", sheet_h="Ovo je u aplikaciji", sheet_p="Preuzmi Sabah besplatno. Skeniraj telefonom:"),
-    id=dict(mail="Email", copy="Salin", copied="Tersalin", note_h="Unduh Sabah", note_p="Jadwal salat dan ayat di ponselmu.", compass="Temukan kiblatku", drag="Putar kompas sampai jarum emas menunjuk ke atas.", finding="Membuka lokasi dan kompas…",
-            live="Kompas ponselmu aktif. Lokasimu tidak dikirim kepada kami.", nolocation="Izin lokasi diperlukan untuk menemukan kiblatmu.",
+    id=dict(mail="Email", copy="Salin", copied="Tersalin", note_h="Unduh Sabah", note_p="Jadwal salat dan ayat di ponselmu.", compass="Kompas berfungsi di aplikasi",
             more_h="Selengkapnya di aplikasi", more_p="Unduh Sabah untuk ayat yang dipilih untukmu.", sheet_h="Fitur ini ada di aplikasi", sheet_p="Unduh Sabah gratis. Pindai dengan ponselmu:"),
 )
 APP = json.loads((Path(__file__).parent / "app.json").read_text(encoding="utf-8"))

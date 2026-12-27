@@ -77,6 +77,7 @@
     share: '<path d="M12 15V3.5M8 7l4-4 4 4M7.5 11H5v10h14V11h-2.5"/>',
     grid: '<path d="M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z"/>',
     hands: '<path d="M11 20V9.5L8.5 5 7 11l-3 3 2 6zM13 20V9.5L15.5 5l1.5 6 3 3-2 6z"/>',
+    phone: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
     pin: '<path fill="currentColor" d="M12 21s6-6 6-11a6 6 0 1 0-12 0c0 5 6 11 6 11z"/><circle cx="12" cy="10" r="2" fill="#03110f" stroke="none"/>'
   };
   var MARK = "M-3,349 L-3,168 C-3,102 60,58 148,-5 C236,58 299,102 299,168 L299,349 L245,349 L245,331 L227,331 L227,313 L219,313 L219,278 C219,252 178,250 156,228 Q150,222 148,218 Q146,222 140,228 C118,250 77,252 77,278 L77,313 L69,313 L69,331 L51,331 L51,349 Z M137.95,102.13 A49.6,49.6 0 1,0 185.86,173.98 A60,60 0 1,1 137.95,102.13 Z";   // the app's notification icon
@@ -143,10 +144,10 @@
     for (var i = 0; i < 72; i++) { var big = i % 18 === 0; ticks += '<path d="M140 ' + (big ? 5 : 8) + "v" + (big ? 14 : 8) + '" transform="rotate(' + i * 5 + ' 140 140)" stroke="' + (big ? "#bdb6a6" : "#ffffff2e") + '" stroke-width="' + (big ? 2 : 1) + '"/>'; }
     return '<h3 class="big">' + t("qibla.title") + '</h3><p class="sub">' + t("qibla.subtitle") + "</p>" +
       '<div class="kaaba" aria-hidden="true">🕋<i></i></div>' +
-      '<div class="dial" dir="ltr" tabindex="0" role="slider" aria-label="' + esc(t("qibla.title")) + '" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"><svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="139" class="face"/><g class="ring">' + ticks +
-      '<text x="140" y="41" text-anchor="middle">' + t("qibla.north") + '</text></g><g class="needle"><path d="M140 205l-13-65h13z" fill="#ffffff3d"/><path d="M140 205l13-65h-13z" fill="#ffffff24"/><path d="M140 50l-13 90h13z" fill="#f6d892"/><path d="M140 50l13 90h-13z" fill="#c9973f"/></g><circle cx="140" cy="140" r="8" fill="#03110f" stroke="#e8c47f" stroke-width="2"/><circle cx="140" cy="140" r="3" fill="#e8c47f"/></svg></div>' +
-      '<p class="deg" aria-live="polite"></p><p class="km"></p>' +
-      (DEVICE ? btn("compass", "cta", W.compass) : '<p class="note drag">' + W.drag + "</p>");
+      '<button type="button" class="dial" dir="ltr" data-act="store" aria-label="' + esc(W.compass) + '"><svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="139" class="face"/><g class="ring">' + ticks +
+      '<text x="140" y="41" text-anchor="middle">' + t("qibla.north") + '</text></g><g class="needle" transform="rotate(' + C.bearing + ' 140 140)"><path d="M140 205l-13-65h13z" fill="#ffffff3d"/><path d="M140 205l13-65h-13z" fill="#ffffff24"/><path d="M140 50l-13 90h13z" fill="#f6d892"/><path d="M140 50l13 90h-13z" fill="#c9973f"/></g><circle cx="140" cy="140" r="8" fill="#03110f" stroke="#e8c47f" stroke-width="2"/><circle cx="140" cy="140" r="3" fill="#e8c47f"/></svg></button>' +
+      '<p class="deg">' + t("qibla.degrees", { deg: C.bearing }) + '</p><p class="km">' + C.name + " · " + t("qibla.distance", { km: C.km }) + "</p>" +
+      btn("store", "inapp", icon("phone", 20) + "<span>" + W.compass + "</span>");
   }
   function sun(pal) {   // the sun's path, through the day's six times
     var x0 = mins(C.times.fajr), x1 = mins(C.times.isha), rise = mins(C.times.sunrise), set = mins(C.times.maghrib);
@@ -188,7 +189,7 @@
   // ---- one phone
   function App(box) {
     var self = this;
-    this.month = 0; this.box = box; this.heading = 0; this.bearing = C.bearing; this.km = C.km; this.dial = 0; this.arrow = 0;
+    this.month = 0; this.box = box;
     var el = document.createElement("div");
     el.className = "app";
     el.innerHTML = '<div class="status" aria-hidden="true"><span></span><i></i></div><div class="screen"></div><div class="over" hidden></div><p class="toast" role="status"></p><div class="notif"><button type="button" class="open" data-act="download" tabindex="-1"><span class="mark"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" stroke="none" fill-rule="evenodd" transform="translate(3.12 1.6) scale(.06)" d="' + MARK + '"/></svg></span><span class="msg"><small>Sabah · ' + (D.lang === "ar" ? "الآن" : t("common.duration.now")) + "</small><b>" + W.note_h + "</b><span>" + W.note_p + '</span></span><img src="' + BASE + 'assets/icon-180.png" alt="" width="40" height="40"></button>' + btn("download", "wide", D.get, "", ' tabindex="-1"') + "</div><nav>" +
@@ -250,10 +251,8 @@
         this.screen.innerHTML = '<div class="feedtop">' + btn("store", "round glass", icon("grid", 20), t("feed.collections")) + btn("tab:calendar", "round glass daybtn", "<b>" + TODAY + "</b><small>" + upper(fmt(date(TODAY), { weekday: "short" })).replace(".", "") + "</small>", t("calendar.open")) + btn("store", "round glass", icon("hands", 21), t("feed.dua")) + '</div><div class="feed" tabindex="0">' + feed() + "</div>";
         this.dragFeed(this.screen.querySelector(".feed"));
       }
-    } else if (this.tab === "qibla") {
-      if (!this.screen.querySelector(".dial")) { this.screen.innerHTML = qibla(); this.dragDial(this.screen.querySelector(".dial")); this.turn(this.heading); }
     } else {
-      this.screen.innerHTML = this.tab === "times" ? times() : this.tab === "calendar" ? calendar(this) : widgets();
+      this.screen.innerHTML = this.tab === "times" ? times() : this.tab === "calendar" ? calendar(this) : this.tab === "qibla" ? qibla() : widgets();
       this.screen.scrollTop = top;
     }
     if (this.day && !this.over.hidden) this.over.innerHTML = door(this.day);
@@ -297,7 +296,6 @@
       navigator.clipboard.writeText(this.sharing).then(function () { b.textContent = W.copied; }, function () { window.prompt("", self.sharing); });
       return;
     }
-    if (k === "compass") return this.compass(b);
     if (k === "month") this.month = Math.max(-1, Math.min(1, this.month + +x[1]));
     if (k === "tick" && toggle(TODAY, x[1])) this.toast(t("tracker.accepted"));
     if (k === "daytick" && toggle(+x[1], x[2])) this.toast(t("tracker.accepted"));
@@ -327,66 +325,6 @@
       f.scrollTo({ top: Math.round(top / h) * h + (Math.abs(d) > 40 ? Math.sign(d) * h : 0), behavior: "smooth" });
       setTimeout(function () { f.style.scrollSnapType = ""; }, 500);
     });
-  };
-
-  // ---- Qibla
-  function short(a) { return ((a % 360) + 540) % 360 - 180; }
-  App.prototype.turn = function (h) {
-    this.heading = (h % 360 + 360) % 360;
-    this.dial += short(this.heading - this.dial); this.arrow += short(this.bearing - this.heading - this.arrow);   // the short way round
-    var s = this.screen, ok = Math.abs(short(this.bearing - this.heading)) < 4;
-    if (!s.querySelector(".dial")) return;
-    s.querySelector(".ring").style.transform = "rotate(" + -this.dial + "deg)";
-    s.querySelector(".needle").style.transform = "rotate(" + this.arrow + "deg)";
-    s.querySelector(".dial").setAttribute("aria-valuenow", Math.round(this.heading));
-    s.classList.toggle("aligned", ok);
-    if (ok && !this.ok && this.live && navigator.vibrate) navigator.vibrate(30);
-    this.ok = ok;
-    s.querySelector(".deg").textContent = ok ? t("qibla.aligned") : t("qibla.degrees", { deg: Math.round(this.bearing) });
-    s.querySelector(".km").textContent = (this.live || this.here ? "" : C.name + " · ") + t("qibla.distance", { km: Math.round(this.km) });
-  };
-  App.prototype.dragDial = function (el) {
-    var self = this, last = null;
-    var angle = function (e) { var r = el.getBoundingClientRect(); return Math.atan2(e.clientY - r.y - r.height / 2, e.clientX - r.x - r.width / 2) * 180 / Math.PI; };
-    el.addEventListener("pointerdown", function (e) { if (self.live) return; last = angle(e); el.setPointerCapture(e.pointerId); });
-    el.addEventListener("pointermove", function (e) { if (last === null) return; var a = angle(e); self.turn(self.heading - short(a - last)); last = a; });
-    ["pointerup", "pointercancel"].forEach(function (n) { el.addEventListener(n, function () { last = null; }); });
-    el.addEventListener("keydown", function (e) { var d = { ArrowRight: 3, ArrowUp: 3, ArrowLeft: -3, ArrowDown: -3 }[e.key]; if (d && !self.live) { e.preventDefault(); self.turn(self.heading + d); } });
-  };
-  function toKaaba(lat, lon) {
-    var r = Math.PI / 180, a = lat * r, b = 21.4225 * r, l = (39.8262 - lon) * r;
-    var h = Math.pow(Math.sin((b - a) / 2), 2) + Math.cos(a) * Math.cos(b) * Math.pow(Math.sin(l / 2), 2);
-    return { deg: (Math.atan2(Math.sin(l), Math.cos(a) * Math.tan(b) - Math.sin(a) * Math.cos(l)) / r + 360) % 360, km: 2 * 6371 * Math.asin(Math.sqrt(h)) };
-  }
-  // On a phone: the real Qibla, from where the visitor is and the phone's own compass. The place stays on the phone.
-  App.prototype.compass = function (b) {
-    var self = this, say = function (s, link) { b.outerHTML = '<p class="note live">' + s + "</p>" + (link ? btn("store", "cta", D.get) : ""); };
-    if (b.dataset.busy) return;
-    b.dataset.busy = 1;
-    var O = window.DeviceOrientationEvent;
-    // iPhone asks for the compass, and only right after a tap: before anything else.
-    var allowed = O && O.requestPermission ? O.requestPermission().catch(function () { return "denied"; }) : Promise.resolve(O ? "granted" : "denied");
-    b.textContent = W.finding;
-    var place = new Promise(function (ok, no) { if (navigator.geolocation) navigator.geolocation.getCurrentPosition(ok, no, { timeout: 20000, maximumAge: 600000 }); else no(); });
-    var model = new Promise(function (ok, no) { if (window.declination) return ok(); var s = document.createElement("script"); s.src = BASE + "assets/wmm.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
-    allowed.then(function (p) {
-      return Promise.all([place, model]).then(function (r) {
-        var c = r[0].coords, q = toKaaba(c.latitude, c.longitude), decl = window.declination(c.latitude, c.longitude, new Date().getFullYear() + new Date().getMonth() / 12);
-        self.bearing = q.deg; self.km = q.km; self.here = true; self.turn(self.heading);
-        if (p !== "granted") return say(t("qibla.noCompass"), true);
-        var got = false, name = "ondeviceorientationabsolute" in window ? "deviceorientationabsolute" : "deviceorientation";
-        var on = function (e) {
-          // iPhone gives the heading itself; Android the turn from north, counted the other way. Both from magnetic north.
-          var h = typeof e.webkitCompassHeading === "number" ? (e.webkitCompassAccuracy < 0 ? null : e.webkitCompassHeading) : e.absolute && e.alpha !== null ? 360 - e.alpha : null;
-          if (h === null) return;
-          h += decl + ((screen.orientation && screen.orientation.angle) || 0);
-          if (!got) { got = true; self.live = true; self.heading = (h + 360) % 360; if (b.isConnected) say(W.live); }
-          self.turn(self.heading + short(h - self.heading) * 0.25);   // steadies the needle
-        };
-        window.addEventListener(name, on);
-        setTimeout(function () { if (!got) { window.removeEventListener(name, on); if (b.isConnected) say(t("qibla.noCompass"), true); } }, 4000);
-      });
-    }).catch(function () { delete b.dataset.busy; b.textContent = W.compass; self.toast(W.nolocation); });
   };
 
   // The pictures further down open that screen in the working phone.
