@@ -40,7 +40,7 @@ TR = dict(
     ver_h="Her gün bir ayet", ver_p="Arapçası ve mealiyle, sana uygun seçilmiş ayetler. Sevdiklerini kaydet, güzel bir kart olarak paylaş.",
     shot_ver="Ayet ekranı: Nisâ suresi 103. ayet, Arapçası ve meali",
     end_h="Sabah'ı telefonuna indir",
-    price="Uygulama ücretsiz. Sabah Premium aboneliği iPhone'da widget'ları ve ayet bildirimlerini, Android'de ayet özelliklerini açar.",
+    price="Uygulama ücretsiz. Bazı özellikler Sabah Premium aboneliğiyle açılır.",
     privacy="Gizlilik politikası", terms="Kullanım koşulları", contact="İletişim",
     marks="App Store, Apple Inc.'in; Google Play ve Google Play logosu, Google LLC'nin ticari markasıdır.",
 )
@@ -66,7 +66,7 @@ EN = dict(
     ver_h="A verse every day", ver_p="Verses chosen to suit you, in Arabic with a translation. Save the ones you love and share them as a card.",
     shot_ver="Verse screen: Quran 4:103 in Arabic with a translation",
     end_h="Get Sabah on your phone",
-    price="The app is free. A Sabah Premium subscription adds widgets and verse notifications on iPhone, and the verse features on Android.",
+    price="The app is free. Some features need a Sabah Premium subscription.",
     privacy="Privacy policy", terms="Terms of use", contact="Contact",
     marks="App Store is a trademark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.",
 )
@@ -93,7 +93,7 @@ AR = dict(
     ver_h="آية كل يوم", ver_p="آيات مختارة تناسبك. احفظ ما تحبه منها وشاركه في بطاقة جميلة.",
     shot_ver="شاشة الآية: سورة النساء، الآية 103",
     end_h="حمّل Sabah على هاتفك",
-    price="التطبيق مجاني. يضيف اشتراك Sabah Premium الأدوات وإشعارات الآيات على iPhone، وميزات الآيات على Android.",
+    price="التطبيق مجاني. تتطلب بعض الميزات اشتراك Sabah Premium.",
     privacy="سياسة الخصوصية", terms="شروط الاستخدام", contact="التواصل",
     marks="App Store علامة تجارية لشركة Apple Inc.، وGoogle Play وشعار Google Play علامتان تجاريتان لشركة Google LLC.",
 )
@@ -119,7 +119,7 @@ BS = dict(
     ver_h="Ajet za svaki dan", ver_p="Ajeti izabrani za tebe, na arapskom i s prijevodom. Sačuvaj one koje voliš i podijeli ih kao lijepu karticu.",
     shot_ver="Ekran s ajetom: En-Nisa 4:103 na arapskom i s prijevodom",
     end_h="Preuzmi Sabah na telefon",
-    price="Aplikacija je besplatna. Pretplata Sabah Premium dodaje widgete i obavijesti s ajetima na iPhoneu, a funkcije s ajetima na Androidu.",
+    price="Aplikacija je besplatna. Za neke funkcije potrebna je pretplata Sabah Premium.",
     privacy="Politika privatnosti", terms="Uslovi korištenja", contact="Kontakt",
     marks="App Store je zaštitni znak kompanije Apple Inc. Google Play i logotip Google Play zaštitni su znakovi kompanije Google LLC.",
 )
@@ -145,7 +145,7 @@ ID = dict(
     ver_h="Satu ayat setiap hari", ver_p="Ayat yang dipilih untukmu, dalam bahasa Arab beserta terjemahannya. Simpan yang kamu suka dan bagikan sebagai kartu.",
     shot_ver="Layar ayat: An-Nisaa 4:103 dalam bahasa Arab beserta terjemahannya",
     end_h="Pasang Sabah di ponselmu",
-    price="Aplikasinya gratis. Langganan Sabah Premium menambahkan widget dan notifikasi ayat di iPhone, serta fitur ayat di Android.",
+    price="Aplikasinya gratis. Beberapa fitur memerlukan langganan Sabah Premium.",
     privacy="Kebijakan privasi", terms="Ketentuan penggunaan", contact="Kontak",
     marks="App Store adalah merek dagang Apple Inc. Google Play dan logo Google Play adalah merek dagang Google LLC.",
 )
