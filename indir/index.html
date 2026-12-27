@@ -15,7 +15,7 @@
   location.replace(
     c.contains("android") ? "https://play.google.com/store/apps/details?id=com.metin.sabah"
     : c.contains("ios") ? "https://apps.apple.com/app/id6842668127"
-    : (/^tr/i.test(navigator.language) ? "../#indir" : "../en/#indir"));
+    : "../" + ({ tr: "", ar: "ar/", bs: "bs/", id: "id/" }[navigator.language.slice(0, 2).toLowerCase()] ?? "en/") + "#indir");
 </script>
 <link rel="stylesheet" href="../assets/style.css">
 </head>

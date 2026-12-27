@@ -1,6 +1,8 @@
 @font-face { font-family: Fraunces; src: url(fraunces.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: Manrope; src: url(manrope.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
 
+@font-face { font-family: Amiri; src: url(amiri.woff2) format("woff2"); font-display: swap; unicode-range: U+0600-06FF, U+200C-200F; }
+
 :root {
   --night: #03110f; --text: #f4f1e8; --soft: #d8d2c4; --gold: #e8c47f; --gold-light: #f6dfae;
   --edge: clamp(20px, 5vw, 72px);
@@ -27,23 +29,44 @@ nav a:hover { text-decoration: underline; }
 nav .get { background: var(--gold-light); color: var(--night); padding: 8px 20px; border-radius: 99px; }
 nav .get:hover { background: #fff; text-decoration: none; }
 
-/* Each section is one of the app's paintings, from sunrise to night. */
-.scene { position: relative; isolation: isolate; }
-.scene::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, #03110fd9, #03110f80 45%, #03110f00 75%), var(--art) var(--at, 50% 50%) / cover;
-  -webkit-mask-image: linear-gradient(#0000, #000 16%, #000 84%, #0000); mask-image: linear-gradient(#0000, #000 16%, #000 84%, #0000);
+.langs { position: relative; }
+.langs summary { display: flex; align-items: center; gap: 7px; padding: 8px 0; cursor: pointer; list-style: none; }
+.langs summary::-webkit-details-marker { display: none; }
+.langs summary:hover { text-decoration: underline; }
+.langs summary:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; border-radius: 6px; }
+.langs div {
+  position: absolute; top: calc(100% + 6px); inset-inline-end: 0; min-width: 170px; padding: 8px;
+  background: #06201ff7; border: 1px solid #e8c47f59; border-radius: 16px; box-shadow: 0 18px 50px #000a;
 }
-.flip::before { background: linear-gradient(270deg, #03110fd9, #03110f80 45%, #03110f00 75%), var(--art) var(--at, 50% 50%) / cover; }
-.hero::before {
-  background: linear-gradient(90deg, #02302bd9, #02302b99 35%, #02302b00 65%), var(--art) 50% 62% / cover;
-  -webkit-mask-image: linear-gradient(#000 78%, #0000); mask-image: linear-gradient(#000 78%, #0000);
+.langs div a { display: block; padding: 10px 14px; border-radius: 10px; }
+.langs div a:hover { background: #ffffff14; text-decoration: none; }
+.langs div a[aria-current] { color: var(--gold-light); background: #e8c47f1f; }
+
+/* Each section shows one of the app's paintings, from sunrise to night, on the phone's side of the page.
+   They are 1024 px wide, so they are never stretched across a whole wide screen. */
+.scene { position: relative; isolation: isolate; overflow: hidden; --in: 90deg; }
+.flip { --in: 270deg; }
+[dir="rtl"] .scene { --in: 270deg; }
+[dir="rtl"] .flip { --in: 90deg; }
+.art {
+  position: absolute; z-index: -1; top: 0; inset-inline-end: max(0px, 50vw - 960px); width: min(60vw, 1000px); height: 100%;
+  object-fit: cover; object-position: var(--at, 50% 50%);
+  -webkit-mask-image: linear-gradient(var(--in), #0000, #000 45%, #000 calc(100% - var(--far, 0px)), #0000 calc(100% + 1px)), linear-gradient(#0000, #000 14%, #000 86%, #0000);
+  mask-image: linear-gradient(var(--in), #0000, #000 45%, #000 calc(100% - var(--far, 0px)), #0000 calc(100% + 1px)), linear-gradient(#0000, #000 14%, #000 86%, #0000);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
 }
-.hero { --art: url(sunrise.webp); }
-.courtyard { --art: url(courtyard.webp); --at: 50% 30%; }
-.minarets { --art: url(minarets.webp); --at: 50% 78%; }
-.desert { --art: url(desert.webp); --at: 50% 8%; }
-.window { --art: url(window.webp); --at: 50% 22%; }
+.flip .art { inset-inline: max(0px, 50vw - 960px) auto; }
+.hero { background: linear-gradient(#013a36, #024a42 45%, #03312c 80%, var(--night)); }
+.hero .art {
+  --at: 50% 70%;
+  -webkit-mask-image: linear-gradient(var(--in), #0000, #000 45%, #000 calc(100% - var(--far, 0px)), #0000 calc(100% + 1px)), linear-gradient(#000 82%, #0000);
+  mask-image: linear-gradient(var(--in), #0000, #000 45%, #000 calc(100% - var(--far, 0px)), #0000 calc(100% + 1px)), linear-gradient(#000 82%, #0000);
+}
+.courtyard { --at: 50% 40%; }
+.minarets { --at: 50% 80%; }
+.desert { --at: 50% 45%; }
+.window { --at: 50% 30%; }
+@media (min-width: 1921px) { .art { --far: 160px; } }
 
 .wrap {
   max-width: 1240px; min-height: min(900px, 100vh); margin: 0 auto; padding: 130px var(--edge);
@@ -53,9 +76,13 @@ nav .get:hover { background: #fff; text-decoration: none; }
 .flip .text { order: 2; }
 .text p { max-width: 31em; margin-top: 20px; color: var(--text); font-size: clamp(18px, 1.5vw, 21px); }
 .phone {
-  width: min(310px, 76vw); height: auto; justify-self: center;
+  justify-self: center;
   border-radius: 38px; border: 7px solid #050a09; outline: 1px solid #e8c47f73; box-shadow: 0 30px 80px #000a;
 }
+.demo { justify-self: center; text-align: center; }
+.demo > p { display: inline-block; margin-top: 18px; padding: 7px 18px; border-radius: 99px; background: #03110fd9; font-size: 16px; }
+.phone { position: relative; aspect-ratio: 720 / 1515; overflow: hidden; background: var(--night); box-sizing: content-box; width: min(296px, 78vw); }
+.phone > img { width: 100%; height: 100%; }
 .widget { width: min(540px, 100%); height: auto; border-radius: 34px; box-shadow: 0 24px 70px #000a; }
 
 .stores { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 32px; }
@@ -92,12 +119,14 @@ footer a { display: inline-block; padding: 4px; }
   .hero .wrap { padding-top: 124px; }
   .flip .text { order: 0; }
   .qr { display: none; }
-  .scene::before, .flip::before { background: linear-gradient(#03110fc7, #03110f40 60%), var(--art) var(--at, 50% 50%) / cover; }
-  .hero::before { background: linear-gradient(#02302b99, #02302b00 60%), var(--art) 50% 50% / cover; }
+  .art, .flip .art { inset-inline: 0; width: 100%; -webkit-mask-image: linear-gradient(#0000, #0006 30%, #000 60%, #000 86%, #0000); mask-image: linear-gradient(#0000, #0006 30%, #000 60%, #000 86%, #0000); }
+  .hero .art { -webkit-mask-image: linear-gradient(#0006, #000 45%, #000 82%, #0000); mask-image: linear-gradient(#0006, #000 45%, #000 82%, #0000); }
+  nav { gap: 16px; }
   .statement { padding-block: 50px 60px; }
   .end { padding-block: 80px 70px; }
 }
-/* The moon sits behind the text side here, so the shade is lighter than elsewhere. */
-@media (min-width: 801px) {
-  .desert::before { background: linear-gradient(270deg, #03110f99, #03110f4d 45%, #03110f00 75%), var(--art) var(--at) / cover; }
-}
+[dir="rtl"] body { font-family: "Segoe UI", "Geeza Pro", "Noto Sans Arabic", Tahoma, sans-serif; line-height: 1.8; }
+[dir="rtl"] :is(h1, h2, .statement) { font-family: Amiri, serif; font-weight: 400; letter-spacing: 0; line-height: 1.35; }
+[dir="rtl"] .brand { font-family: Fraunces, serif; }
+.demo { scroll-margin-top: 24px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
